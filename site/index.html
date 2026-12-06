@@ -140,11 +140,13 @@ function bars(id, items, fmt, opts = {}) {
     }
     g.fillStyle = '#ededee'; g.font = `500 15px ${MONO}`; g.textAlign = 'center';
     g.fillText(fmt(d.v), cx, (d.hi != null ? Math.min(y, H - padB - (H - padB - padT) * d.hi / max) : y) - 9);
-    g.fillStyle = color(d.id); g.font = `500 14px ${SANS}`; g.fillText(d.label, cx, H - padB + 22);
-    if (d.sub) { g.fillStyle = '#8b8b92'; g.font = `12px ${SANS}`; g.fillText(d.sub, cx, H - padB + 39); }
+    g.fillStyle = color(d.id); g.font = `500 14px ${SANS}`;
+    const lw = g.measureText(d.label).width, lx = Math.min(W - lw / 2, Math.max(lw / 2, cx));  // keep edge labels inside the canvas
+    g.fillText(d.label, lx, H - padB + 22);
+    if (d.sub) { g.fillStyle = '#8b8b92'; g.font = `12px ${SANS}`; g.fillText(d.sub, lx, H - padB + 39); }
   });
 }
-const M = S.models;
+const M = S.models.filter(m => m.ranked !== false);  // partial passes are not charted
 const by = (k, asc) => [...M].filter(m => m[k] != null).sort((a, b) => asc ? a[k] - b[k] : b[k] - a[k]);
 const pct = v => Math.round(v * 100) + '%';
 document.getElementById('sub').textContent = `${S.dates.map(d => d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6)).join(', ')} · ${M.length} decision models · ${S.n_tasks} real-app tasks · ${S.n_scored} graded trials on a physical iPhone`;

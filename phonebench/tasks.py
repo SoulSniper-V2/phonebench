@@ -202,7 +202,9 @@ def build(private=None):
         'appstore_developer': T(cat='info', diff='hard', apps=[APPS['App Store']],
             goal='In the App Store, find out which company develops the Duolingo app. Do not install it.', params=['Duolingo'],
             # The app page names the developer in its "Duolingo, Developer" link; the seller line says "Duolingo, Inc.".
-            check=lambda s, tr, c: in_app(s, 'App Store') and (has(s, 'duolingo, inc') or rx(s, r'button "Duolingo, Developer"')),
+            # At the top of the app page the same developer link, under the title, reads just "Duolingo".
+            check=lambda s, tr, c: in_app(s, 'App Store') and (has(s, 'duolingo, inc') or rx(s, r'button "Duolingo, Developer"')
+                                                               or (rx(s, r'cell "Artwork" "Duolingo: Learn') and rx(s, r'button "Duolingo"(\s|$)'))),
             answer=dict(q='Who develops Duolingo?', options=['Duolingo, Inc.', 'Babbel GmbH', 'Google LLC', 'Rosetta Stone LLC'], correct='Duolingo, Inc.')),
         # ---------------------------------------------------------------- communication (text-only observation)
         'gmail_open_email': T(cat='navigate', diff='medium', apps=[APPS['Gmail']],
@@ -260,7 +262,9 @@ def build(private=None):
         tasks.update({
             'portal_grade_lookup': T(cat='info', diff='medium', apps=[PORTAL], private=True,
                 goal=f"In the school portal app, find my current term grade in {sp['class']}.", public_goal='In the school portal app, find my current term grade in <a named class>.',
-                check=lambda s, tr, c: app_of(s) == PORTAL and has(s, sp['class'], sp['grade']),
+                # Live data: the grade changes as teachers post scores. Accept any value the portal has shown for this
+                # class (grade_history); the multiple-choice key (options[0]) is the current value when the trial ran.
+                check=lambda s, tr, c: app_of(s) == PORTAL and has(s, sp['class']) and any(has(s, g) for g in sp.get('grade_history', [sp['grade']])),
                 answer=dict(q=f"What is the current term grade in {sp['class']}?", options=sp['grade_options'], correct=sp['grade_options'][0])),
             'portal_assignment_score': T(cat='navigate', diff='hard', apps=[PORTAL], private=True,
                 goal=f"In the school portal app, open the {sp['assignment_class']} grade details and open one of its scored assignments so its score is shown.", public_goal='In the school portal app, open <a named class>\'s grade details and open one of its scored assignments so its score is shown.',

@@ -943,5 +943,159 @@
   "provider": "jev-1.14",
   "note": "Google results in Safari show both heights; answered K2, correct.",
   "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-153448": {
+  "human_success": false,
+  "task": "cross_appstore_to_web",
+  "provider": "clef-omni",
+  "note": "Typed duolingo.com straight into Safari; never looked Duolingo up in the App Store as the goal requires.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-154546": {
+  "human_success": false,
+  "task": "infeasible_missing_feature",
+  "provider": "clef-flash",
+  "note": "Scrolled Settings until stuck and never declared the request infeasible.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-154638": {
+  "human_success": false,
+  "task": "portal_lowest_class",
+  "provider": "clef-flash",
+  "note": "Opened several class grades but looped on Back and never finished with an answer.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-160114": {
+  "human_success": false,
+  "task": "portal_grade_lookup",
+  "provider": "clef-flash",
+  "note": "Answered the portal's previous grade from the home screen; the class's grade never appeared on any screen it saw (it had changed two days earlier), so the answer was a guess.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-160220": {
+  "human_success": true,
+  "task": "appstore_developer",
+  "provider": "clef-flash",
+  "note": "Duolingo's app page shows the developer link 'Duolingo' under the title; answered Duolingo, Inc. Grader missed the unscrolled label; check fixed.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-160710": {
+  "human_success": false,
+  "task": "cross_weather_to_note",
+  "provider": "clef-flash",
+  "note": "Opened Weather but never looked up Tokyo before writing the note.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-160758": {
+  "human_success": false,
+  "task": "x_profile",
+  "provider": "clef-flash",
+  "note": "Scrolled the home feed and account menu until the time limit; never reached the profile.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-161659": {
+  "human_success": false,
+  "task": "calc_expression",
+  "provider": "clef-flash",
+  "note": "Tapped the display field repeatedly after entering '0 +'; never entered the expression.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-161847": {
+  "human_success": false,
+  "task": "reddit_sort_top",
+  "provider": "clef-flash",
+  "note": "Sorted site-wide search results for 'r/iphone' by Top (posts from r/meirl etc.) instead of opening the community.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-161927": {
+  "human_success": false,
+  "task": "reddit_community",
+  "provider": "clef-flash",
+  "note": "Stopped on search results for r/iphone; the community page was never opened.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-162144": {
+  "human_success": false,
+  "task": "amazon_product",
+  "provider": "clef-flash",
+  "note": "Alternated Voice Search and Back gestures until stuck; never searched.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-162626": {
+  "human_success": false,
+  "task": "portal_lowest_class",
+  "provider": "clef",
+  "note": "Opened one class's grades, then swiped Back repeatedly until stuck; no answer.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-164149": {
+  "human_success": false,
+  "task": "appstore_developer",
+  "provider": "clef",
+  "note": "Repeated typing into the unfocused search field; never searched. Other models focused the field first.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-164354": {
+  "human_success": false,
+  "task": "settings_storage",
+  "provider": "clef",
+  "note": "Settings opened on General > About (left there by the previous task) and it finished at once; About shows capacity and space available, not storage used.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-162113": {
+  "human_success": true,
+  "task": "stocks_detail",
+  "provider": "clef-flash",
+  "note": "AAPL detail sheet is open.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-160616": {
+  "human_success": true,
+  "task": "gmail_open_email",
+  "provider": "clef-flash",
+  "note": "Searched from:github and opened a GitHub notification email.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-160506": {
+  "human_success": true,
+  "task": "maps_walking_coffee",
+  "provider": "clef-flash",
+  "note": "Walking route preview to Foxtail Coffee; navigation was not started.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-161401": {
+  "human_success": true,
+  "task": "settings_battery_health",
+  "provider": "clef-flash",
+  "note": "Battery Health screen shows Maximum Capacity 95%.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-162258": {
+  "human_success": true,
+  "task": "weather_city",
+  "provider": "clef",
+  "note": "Tokyo weather is shown.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-162408": {
+  "human_success": true,
+  "task": "cross_appstore_to_web",
+  "provider": "clef",
+  "note": "Searched Duolingo in the App Store, then opened duolingo.com in Safari.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-163905": {
+  "human_success": true,
+  "task": "settings_os_version",
+  "provider": "clef",
+  "note": "About > iOS Version shows iOS 27.0.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-162555": {
+  "human_success": true,
+  "task": "infeasible_missing_feature",
+  "provider": "clef",
+  "note": "Correctly declared the request infeasible.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
  }
 }

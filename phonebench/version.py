@@ -17,7 +17,8 @@ def _digest(*names):
 def stamp():
     """suite = task definitions; harness = everything that shapes what the model sees and can do."""
     try:
-        pd = subprocess.run(['npx', '-y', 'phonedriver', '--version'], capture_output=True, text=True, timeout=60).stdout.split()[-1]
+        from .device import binary  # the binary the runner will actually call, not npm's newest
+        pd = subprocess.run(binary() + ['--version'], capture_output=True, text=True, timeout=60).stdout.split()[-1]
     except Exception:
         pd = None
     return {'phonebench': __version__, 'suite': _digest('tasks.py'),

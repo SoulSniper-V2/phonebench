@@ -70,6 +70,19 @@ def reset_app(app):
     if app == APPS['Safari']:
         d.driver('open', 'https://example.com', settle=True, timeout=65)
         return 'safari: example.com'
+    try:
+        return _reset_once(app)
+    except RuntimeError as exc:
+        if 'RESET_FAILED' not in str(exc):
+            raise
+    # Back gestures cannot recover an app frozen on a blank screen (seen: Campus Portal's webview stuck loading).
+    # Force-quit and try once more; this only runs when the trial would otherwise be a harness error.
+    d.driver('apps', 'stop', app, settle=True, timeout=35)
+    time.sleep(1.0)
+    return _reset_once(app) + ' (after force-quit)'
+
+
+def _reset_once(app):
     d.launch_verified(app)
     time.sleep(1.0)
     root = ROOTS.get(app)

@@ -92,6 +92,9 @@ class Grading(unittest.TestCase):
         A = tasks.APPS['App Store']
         self.assertTrue(self.check('appstore_developer', snap(A, 'Redownload button "Duolingo, Developer"')))
         self.assertFalse(self.check('appstore_developer', snap(A, 'searchbox "duolingo" button "Duolingo: Learn Languages"')))
+        # Top of the app page: the developer link under the title is labelled just "Duolingo".
+        self.assertTrue(self.check('appstore_developer', snap(A, 'cell "Artwork" "Duolingo: Learn Languages"\nbutton "Duolingo"\nbutton "Redownload"')))
+        self.assertFalse(self.check('appstore_developer', snap(A, 'button "Duolingo"\nbutton "Duolingo: Learn Languages, Spanish"')))
 
     def test_private_tasks_only_with_config(self):
         self.assertIn('portal_grade_lookup', self.suite)

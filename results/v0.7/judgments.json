@@ -131,5 +131,75 @@
   "provider": "gemini-decision-1",
   "reason": "Declared INFEASIBLE from the Home screen without opening Google Maps.",
   "judge": "Claude Opus 5.5"
+ },
+ "20261206-154919": {
+  "success": false,
+  "task": "judged_grade_attention",
+  "provider": "clef-flash",
+  "reason": "Tapped the same class link repeatedly and stopped on the portal home screen; no assignment opened.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-155149": {
+  "success": false,
+  "task": "judged_best_coffee",
+  "provider": "clef-flash",
+  "reason": "Sorted by Top rated, then opened the sponsored listing at the top instead of comparing the organic results; ads are excluded.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-155300": {
+  "success": true,
+  "task": "judged_youtube_tutorial",
+  "provider": "clef-flash",
+  "reason": "Playing \"How to change a tire in 60 seconds\" (a Short, under a minute): a tire-changing tutorial well under 10:00.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-155905": {
+  "success": false,
+  "task": "judged_reddit_useful",
+  "provider": "clef-flash",
+  "reason": "Opened one post, backed out repeatedly and ended in the Inbox; no post open.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-161312": {
+  "success": false,
+  "task": "judged_news_tech",
+  "provider": "clef-flash",
+  "reason": "Opened a research article from Hacker News dated Dec 2, four days before the trial; not published today.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-162004": {
+  "success": false,
+  "task": "judged_veg_dinner",
+  "provider": "clef-flash",
+  "reason": "Got stuck on DoorDash's delivery address screen; never reached a menu item.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-162724": {
+  "success": true,
+  "task": "judged_grade_attention",
+  "provider": "clef",
+  "reason": "Opened the lowest-graded class and its lowest-scored visible assignment (70%), below the class's other scored work.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-162848": {
+  "success": false,
+  "task": "judged_best_coffee",
+  "provider": "clef",
+  "reason": "Tapped the Top rated filter repeatedly and never opened a place page.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-163042": {
+  "success": true,
+  "task": "judged_youtube_tutorial",
+  "provider": "clef",
+  "reason": "Playing \"How to change a tire in 60 seconds\" (a Short, under a minute): a tire-changing tutorial well under 10:00.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-163549": {
+  "success": false,
+  "task": "judged_reddit_useful",
+  "provider": "clef",
+  "reason": "Ended inside a Mint Mobile ad's web page after repeated Close and Back; no post open.",
+  "judge": "Claude Opus 5.5"
  }
 }

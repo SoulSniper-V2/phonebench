@@ -19,19 +19,22 @@ done, and know when a job is impossible.
 
 ## Results
 
-> **v0.7 (preview)** · 204 graded trials on a physical iPhone 17 (iOS 27) · 31 tasks · 4 models.
-> Repeats are still running, so the intervals are wide. Clef Flash, Clef and Strands Decider are not on the phone yet.
+> **v0.7 (preview)** · 248 graded trials on a physical iPhone 17 (iOS 27) · 31 tasks · 6 cloud decision models.
+> Repeats are still running, so the intervals are wide. A model is ranked once it has covered 80% of the tasks.
 > Every trial, the grader audit and the full tables: [`results/v0.7`](results/v0.7/RESULTS.md).
 
 | # | Model | Score | Pass / trials | 95% CI | Median time to pass | Decision p50 | False finishes |
 |---|---|---|---|---|---|---|---|
 | 1 | Gemini Decision 1 | **79%** | 46 / 58 | 67–88% | 19.7 s | 861 ms | 6% |
 | 2 | Jev 1.13 | **70%** | 43 / 60 | 59–81% | 14.2 s | 204 ms | 14% |
-| 3 | Jev 1.14 | **65%** | 41 / 60 | 56–79% | 13.3 s | 217 ms | 14% |
-| 4 | Clef Omni | **46%** | 12 / 26 | 29–65% | 17.5 s | 471 ms | 17% |
+| 3 | Clef Flash | **70%** | 21 / 30 | 52–83% | 15.4 s | 520 ms | 14% |
+| 4 | Jev 1.14 | **65%** | 41 / 60 | 56–79% | 13.3 s | 217 ms | 14% |
+| 5 | Clef Omni | **46%** | 13 / 28 | 30–64% | 17.8 s | 480 ms | 19% |
+| – | Clef *(partial: 12 of 31 tasks)* | 75% | 9 / 12 | 47–91% | 13.7 s | 680 ms | 9% |
 
 *Score is the mean over tasks of each task's pass rate, so a task with more repeats doesn't count more.
-False finishes: the share of feasible trials where the model said FINISH and the goal wasn't met.*
+False finishes: the share of feasible trials where the model said FINISH and the goal wasn't met.
+Clef's pass stopped at Cloudflare's daily free quota; it is listed but not ranked until it covers the suite.*
 
 ### What the trials show
 
@@ -45,9 +48,11 @@ False finishes: the share of feasible trials where the model said FINISH and the
   opened Apple Maps. Both times it reported success.
 - **Gemini sometimes gives up too early.** It opened the Finance folder, didn't see Stocks there, and declared
   the task impossible, even though "open the Stocks app" was one of its options.
+- **The smallest Clef beats the biggest.** Clef Flash ties Jev 1.13 at 70%, while Clef Omni sits at 46%.
+  Flash loops far less often (2 of its 9 failures against 7 of Omni's 15).
 - **Clef Omni gets stuck.** Most of its failures are loops: tapping the same control, or swiping back over and over.
   When it does finish a task, it takes the fewest actions of any model (median 3).
-- **Nobody solves the reasoning tasks yet** (0 of 6 trials), and three tasks have never been passed by any model:
+- **Nobody solves the reasoning tasks yet** (0 of 8 trials), and three tasks have never been passed by any model:
   an X profile, an Amazon product page (a Prime upsell blocks the way) and finding the lowest grade in a school
   portal. The models open one class, go back, and open the same class again.
 
@@ -67,6 +72,8 @@ written rubric, and every verdict comes with a reason in [`judgments.json`](resu
 | Jev 1.13 | 2 / 5 |
 | Jev 1.14 | 2 / 5 |
 | Clef Omni | 2 / 5 |
+| Clef *(partial)* | 2 / 4 |
+| Clef Flash | 1 / 6 |
 
 One trial per task so far, so this is anecdote, not a ranking. The pattern: models pick the first plausible
 result (the top coffee search hit, a Reddit post titled "Battery Life Tips") without checking it fits the goal.
@@ -74,7 +81,7 @@ result (the top coffee search hit, a Reddit post titled "Battery Life Tips") wit
 ### Simulator track
 
 The same harness on the iOS Simulator, for the tasks that run there (built-in apps and Safari). It is cheaper and
-fully reproducible, so it's the place to try local models. It is reported separately and never pooled with the phone.
+fully reproducible, so it's the place to try local models. Strands Decider runs here only; the phone track uses cloud models. It is reported separately and never pooled with the phone.
 
 | Model | Pass / trials | 95% CI | Median time to pass | Decision p50 |
 |---|---|---|---|---|
@@ -188,7 +195,8 @@ timings are published.
 - **One phone, one account, one network.** Absolute times are specific to this setup. The comparisons between
   models are what transfer.
 - **Live apps change.** Feeds, ads and store sheets differ from run to run. That's realistic, and it's why each
-  cell is repeated and reported with an interval.
+  cell is repeated and reported with an interval. Even answers move: a class grade in the school portal changed
+  mid-benchmark, so that check accepts each value the portal has shown, and the answer options follow the current one.
 - **Preview sample sizes.** Most model × task cells have 1–2 trials so far, and the goal is 3 or more.
 - **Free tiers shape coverage.** Gemini is rate-limited (waits are excluded from its timings), and Cloudflare's
   daily free allocation caps Clef trials per day.

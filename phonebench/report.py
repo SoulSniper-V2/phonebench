@@ -65,6 +65,8 @@ def summarize(release):
         models.append({
             'id': p, 'label': LABEL.get(p, p), 'trials': n, 'passes': k, 'pass_rate': k / n, 'ci95': wilson(k, n),
             'task_macro_pass_rate': task_rate, 'tasks_covered': len(per_task),
+            # Ranked only once a model has covered most of the suite; a partial pass is listed, not ranked.
+            'ranked': len(per_task) >= 0.8 * len(tasks),
             'median_task_s_pass': q([r['task_s'] for r in passes], .5), 'median_task_s': q([r['task_s'] for r in rs], .5),
             'median_actions_pass': q([r['n_actions'] for r in passes], .5),
             'decision_ms_p50': q(calls, .5), 'decision_ms_p90': q(calls, .9), 'decision_ms_p99': q(calls, .99),
