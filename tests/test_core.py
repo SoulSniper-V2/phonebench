@@ -80,6 +80,19 @@ class Grading(unittest.TestCase):
         self.assertFalse(self.check('reddit_sort_top', s, [(R, '', 'Top'), (R, '', 'New')]))
         self.assertFalse(self.check('reddit_sort_top', s, [(R, '', None)]))
 
+    def test_open_message_sender_from_trajectory(self):
+        G = tasks.APPS['Gmail']
+        s = snap(G, 'Back Reply Reply all Forward')
+        searched = (G, 'textbox "Search" "from:github"\ncell "Unread. Someone. [org/repo] CI failed"', 'Unread. Someone. [org/repo] CI failed')
+        self.assertTrue(self.check('gmail_open_email', s, [searched, (G, '', None)]))
+        inbox = (G, 'cell "Unread. Someone. Lunch?"', 'Unread. Someone. Lunch?')
+        self.assertFalse(self.check('gmail_open_email', s, [inbox, (G, '', None)]))
+
+    def test_app_page_developer_link_counts(self):
+        A = tasks.APPS['App Store']
+        self.assertTrue(self.check('appstore_developer', snap(A, 'Redownload button "Duolingo, Developer"')))
+        self.assertFalse(self.check('appstore_developer', snap(A, 'searchbox "duolingo" button "Duolingo: Learn Languages"')))
+
     def test_private_tasks_only_with_config(self):
         self.assertIn('portal_grade_lookup', self.suite)
         self.assertNotIn('portal_grade_lookup', tasks.build(None))
