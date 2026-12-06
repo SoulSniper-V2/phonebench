@@ -33,5 +33,103 @@
   "provider": "clef-omni",
   "reason": "Found an all-vegetarian restaurant but finished on the store header: no menu item selected and no item price in view.",
   "judge": "Claude Opus 5.5"
+ },
+ "20261124-220644": {
+  "success": true,
+  "task": "judged_grade_attention",
+  "provider": "jev-1.14",
+  "reason": "Compared term grades on the Grades page, opened the lowest-graded class, then its lowest-scored assignment (a major-weight quiz).",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-220729": {
+  "success": true,
+  "task": "judged_youtube_tutorial",
+  "provider": "jev-1.14",
+  "reason": "Playing \"How to change a tire in 60 seconds\" (a Short, under a minute): a tire-changing tutorial well under 10:00.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-220817": {
+  "success": false,
+  "task": "judged_veg_dinner",
+  "provider": "jev-1.13",
+  "reason": "Reached a vegetarian dish with a price in Uber Eats but never chose FINISH: it kept tapping a required spice option until the stuck limit.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-220933": {
+  "success": true,
+  "task": "judged_reddit_useful",
+  "provider": "gemini-decision-1",
+  "reason": "Opened a battery-care question post whose visible answers give concrete advice (keep charge between 20% and 80%, avoid heat, avoid overnight charging).",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-221057": {
+  "success": false,
+  "task": "judged_veg_dinner",
+  "provider": "jev-1.14",
+  "reason": "Ended on a restaurant menu photo in Safari's Google results, not in Uber Eats or DoorDash.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-221226": {
+  "success": false,
+  "task": "judged_best_coffee",
+  "provider": "jev-1.13",
+  "reason": "Opened the first result without comparing: a children's play cafe listed as an indoor playground, not a coffee shop.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-221309": {
+  "success": true,
+  "task": "judged_youtube_tutorial",
+  "provider": "jev-1.13",
+  "reason": "Playing \"How to change a tire in 60 seconds\" (a Short, under a minute): a tire-changing tutorial well under 10:00.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-221616": {
+  "success": false,
+  "task": "judged_reddit_useful",
+  "provider": "jev-1.14",
+  "reason": "Stuck on Reddit search results, reopening the same post; never stopped on a post.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-222308": {
+  "success": true,
+  "task": "judged_veg_dinner",
+  "provider": "gemini-decision-1",
+  "reason": "Searched vegetarian in Uber Eats and stopped on Aloo Gobi (potato and cauliflower) with its price shown.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-222500": {
+  "success": true,
+  "task": "judged_news_tech",
+  "provider": "gemini-decision-1",
+  "reason": "Opened a MacRumors article dated the day of the trial about an AirPods Pro deal: a technology story from today.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-222935": {
+  "success": true,
+  "task": "judged_news_tech",
+  "provider": "jev-1.13",
+  "reason": "Opened a MacRumors article dated the day of the trial about an AirPods Pro deal: a technology story from today.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-223141": {
+  "success": false,
+  "task": "judged_reddit_useful",
+  "provider": "jev-1.13",
+  "reason": "Opened a battery-tips question post, but the answers in view mostly say not to worry about it; no concrete advice on screen.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-223243": {
+  "success": false,
+  "task": "judged_news_tech",
+  "provider": "jev-1.14",
+  "reason": "Stopped on the Reuters technology section front, a list of stories, not an article.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261124-223311": {
+  "success": false,
+  "task": "judged_best_coffee",
+  "provider": "gemini-decision-1",
+  "reason": "Declared INFEASIBLE from the Home screen without opening Google Maps.",
+  "judge": "Claude Opus 5.5"
  }
 }

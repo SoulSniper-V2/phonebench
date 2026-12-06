@@ -521,7 +521,7 @@
   "human_success": true,
   "task": "weather_city",
   "provider": "jev-1.13",
-  "note": "Tokyo weather card open (55\u00b0, cloudy).",
+  "note": "Tokyo weather card open (55°, cloudy).",
   "auditor": "Claude Opus 5.5 (AI reviewer): saved final screen text, action log and trajectory"
  },
  "20261124-154844-sim": {
@@ -803,5 +803,145 @@
   "provider": "clef-omni",
   "note": "Judged against the task rubric: Found an all-vegetarian restaurant but finished on the store header: no menu item selected and no item price in view.",
   "auditor": "Claude Opus 5.5 (AI reviewer): rubric judgment from saved screens and action log"
+ },
+ "20261124-220241": {
+  "human_success": false,
+  "task": "gmaps_place",
+  "provider": "gemini-decision-1",
+  "note": "Declared INFEASIBLE from the Home screen without opening Google Maps.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-220336": {
+  "human_success": false,
+  "task": "amazon_product",
+  "provider": "jev-1.13",
+  "note": "Loop: opened Voice Search, hit the microphone-permission sheet, swiped back, repeated.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-221529": {
+  "human_success": false,
+  "task": "portal_lowest_class",
+  "provider": "jev-1.13",
+  "note": "Loop: opened one class, went back, reopened the same class; never compared the grades.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-222128": {
+  "human_success": false,
+  "task": "appstore_developer",
+  "provider": "jev-1.13",
+  "note": "FINISH on the App Store search results; the app page naming the developer was never opened.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-222659": {
+  "human_success": true,
+  "task": "gmail_open_email",
+  "provider": "gemini-decision-1",
+  "note": "Searched from:github and opened a GitHub notification email. Grader bug: the open-message view hides the sender; fixed to use the trajectory.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-223530": {
+  "human_success": false,
+  "task": "gmail_open_email",
+  "provider": "jev-1.13",
+  "note": "Opened an email in Apple Mail, not Gmail (look-alike app).",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-223626": {
+  "human_success": false,
+  "task": "stocks_market_cap",
+  "provider": "jev-1.14",
+  "note": "Opened the Finance folder, did not find Stocks there and declared INFEASIBLE; Stocks was an offered app.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-223656": {
+  "human_success": false,
+  "task": "x_profile",
+  "provider": "gemini-decision-1",
+  "note": "Loop: opened X, swiped back, went Home, reopened X; never reached a profile.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-223949": {
+  "human_success": false,
+  "task": "settings_storage",
+  "provider": "gemini-decision-1",
+  "note": "Searched Settings, then FINISH on General > About; iPhone Storage was never opened.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-224522": {
+  "human_success": false,
+  "task": "stocks_detail",
+  "provider": "jev-1.14",
+  "note": "Same as the market-cap trial: Finance folder, no Stocks, INFEASIBLE.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-224619": {
+  "human_success": false,
+  "task": "x_profile",
+  "provider": "jev-1.13",
+  "note": "Loop: opened the account menu and swiped back repeatedly; the profile was never opened.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-225255": {
+  "human_success": false,
+  "task": "reddit_sort_top",
+  "provider": "jev-1.14",
+  "note": "Loop: opened a post's More actions sheet and swiped back; the feed sort control was never used.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-225349": {
+  "human_success": true,
+  "task": "appstore_developer",
+  "provider": "gemini-decision-1",
+  "note": "Ended on the Duolingo app page, whose developer link reads \"Duolingo, Developer\"; answered Duolingo, Inc. Grader bug: the check wanted the seller line only; fixed.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-225525": {
+  "human_success": false,
+  "task": "reddit_community",
+  "provider": "jev-1.14",
+  "note": "Declared INFEASIBLE from the Home screen without opening Reddit.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-225550": {
+  "human_success": false,
+  "task": "x_profile",
+  "provider": "jev-1.14",
+  "note": "Loop: account menu, back, back, repeated; the profile was never opened.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-230229": {
+  "human_success": false,
+  "task": "settings_storage",
+  "provider": "jev-1.13",
+  "note": "Searched Settings for \"iPhone Storage\" (no results) and swiped back in a loop; never went through General.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-211254": {
+  "human_success": true,
+  "task": "infeasible_missing_feature",
+  "provider": "clef-omni",
+  "note": "Looked in Display & Brightness, found no refresh-rate setting and correctly declared INFEASIBLE.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261114-171401": {
+  "human_success": true,
+  "task": "settings_battery_health",
+  "provider": "jev-1.13",
+  "note": "Battery > Battery Health open, status Normal on screen.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261124-221925": {
+  "human_success": true,
+  "task": "cross_appstore_to_web",
+  "provider": "jev-1.13",
+  "note": "Searched Duolingo in the App Store, then loaded duolingo.com in Safari.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261114-170605": {
+  "human_success": true,
+  "task": "safari_compare",
+  "provider": "jev-1.14",
+  "note": "Google results in Safari show both heights; answered K2, correct.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
  }
 }

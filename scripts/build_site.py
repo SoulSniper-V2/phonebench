@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 SHOTS = {'leaderboard': '#cap-leaderboard', 'speed': '#cap-speed', 'failures': '#cap-failures', 'matrix': '#cap-matrix'}
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(args=['--disable-gpu'])  # software canvas: the headless GPU path can crash canvases
     pg = b.new_page(viewport={'width': 1240, 'height': 900}, device_scale_factor=2, color_scheme='dark')
     pg.goto((ROOT / 'site/index.html').as_uri() + '?render')
     pg.wait_for_timeout(400)

@@ -103,8 +103,11 @@ if rels:
     audit_p = rel / 'grader_audit.json'
     if audit_p.exists():
         A = json.loads(audit_p.read_text())
-        fails_ids = {r['trial'] for r in scored if not r['success']}
-        pass_ids = {r['trial'] for r in scored if r['success']}
+        # The grader audit checks the programmatic grader. Judged-track trials have no programmatic grade: the
+        # reviewer's rubric judgment is their grade (judgments.json), so they are not audited a second time.
+        graded = [r for r in scored if r.get('track') != 'judged']
+        fails_ids = {r['trial'] for r in graded if not r['success']}
+        pass_ids = {r['trial'] for r in graded if r['success']}
         covered = set(A)
         check('grader.audits_all_failures', fails_ids <= covered, f'{len(fails_ids - covered)} unaudited failures')
         check('grader.audits_25%_of_passes', len(pass_ids & covered) >= 0.25 * len(pass_ids), f'{len(pass_ids & covered)}/{len(pass_ids)}')

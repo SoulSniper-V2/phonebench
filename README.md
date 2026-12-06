@@ -19,15 +19,15 @@ done, and know when a job is impossible.
 
 ## Results
 
-> **v0.7 (preview)** · 154 graded trials on a physical iPhone 17 (iOS 27) · 31 tasks · 4 models.
+> **v0.7 (preview)** · 204 graded trials on a physical iPhone 17 (iOS 27) · 31 tasks · 4 models.
 > Repeats are still running, so the intervals are wide. Clef Flash, Clef and Strands Decider are not on the phone yet.
 > Every trial, the grader audit and the full tables: [`results/v0.7`](results/v0.7/RESULTS.md).
 
 | # | Model | Score | Pass / trials | 95% CI | Median time to pass | Decision p50 | False finishes |
 |---|---|---|---|---|---|---|---|
-| 1 | Gemini Decision 1 | **82%** | 31 / 40 | 62–88% | 18.5 s | 880 ms | 6% |
-| 2 | Jev 1.14 | **71%** | 33 / 47 | 56–81% | 14.1 s | 222 ms | 18% |
-| 3 | Jev 1.13 | **70%** | 30 / 41 | 58–84% | 15.0 s | 216 ms | 16% |
+| 1 | Gemini Decision 1 | **79%** | 46 / 58 | 67–88% | 19.7 s | 861 ms | 6% |
+| 2 | Jev 1.13 | **70%** | 43 / 60 | 59–81% | 14.2 s | 204 ms | 14% |
+| 3 | Jev 1.14 | **65%** | 41 / 60 | 56–79% | 13.3 s | 217 ms | 14% |
 | 4 | Clef Omni | **46%** | 12 / 26 | 29–65% | 17.5 s | 471 ms | 17% |
 
 *Score is the mean over tasks of each task's pass rate, so a task with more repeats doesn't count more.
@@ -35,9 +35,11 @@ False finishes: the share of feasible trials where the model said FINISH and the
 
 ### What the trials show
 
-- **Gemini is the most careful; Jev is the fastest.** Jev decides in about 220 ms against Gemini's 880 ms and
-  finishes passing tasks about 3 s sooner. Jev declares success too early far more often (14–18% vs 6%).
-- **The model is rarely the bottleneck.** Only 7–9% of Jev's task time is spent in the model. The rest is the
+- **Gemini is the most careful; Jev is the fastest.** Jev decides in about 210 ms against Gemini's 860 ms and
+  finishes passing tasks about 6 s sooner. Jev declares success too early more than twice as often (14% vs 6%).
+- **The two Jev versions are statistically tied.** With 60 trials each, 1.13 and 1.14 are 5 points apart with
+  overlapping intervals. Neither is clearly better yet.
+- **The model is rarely the bottleneck.** Only 7–8% of Jev's task time is spent in the model. The rest is the
   phone: launching apps, waiting for animations, capturing the screen.
 - **Look-alike apps trip up Jev.** Asked to use *Gmail*, it opened Apple Mail. Asked for *Google Maps*, it
   opened Apple Maps. Both times it reported success.
@@ -45,8 +47,9 @@ False finishes: the share of feasible trials where the model said FINISH and the
   the task impossible, even though "open the Stocks app" was one of its options.
 - **Clef Omni gets stuck.** Most of its failures are loops: tapping the same control, or swiping back over and over.
   When it does finish a task, it takes the fewest actions of any model (median 3).
-- **Nobody solves the reasoning tasks yet** (0 of 4 trials), and four tasks have never been passed by any model:
-  an X profile, an Amazon product page (a Prime upsell blocks the way), the App Store developer lookup and Gmail.
+- **Nobody solves the reasoning tasks yet** (0 of 6 trials), and three tasks have never been passed by any model:
+  an X profile, an Amazon product page (a Prime upsell blocks the way) and finding the lowest grade in a school
+  portal. The models open one class, go back, and open the same class again.
 
 ![Speed](site/assets/speed.png)
 
@@ -56,8 +59,17 @@ False finishes: the share of feasible trials where the model said FINISH and the
 
 Open-ended goals: the best-rated coffee shop nearby, a Reddit post with genuinely useful battery advice, a tire-change
 tutorial under 10 minutes, a vegetarian dinner to order. Claude Opus 5.5 grades each trajectory against the task's
-written rubric, and every verdict comes with a reason in [`judgments.json`](results/v0.7/judgments.json). So far:
-Clef Omni 2 / 5. Other models are queued.
+written rubric, and every verdict comes with a reason in [`judgments.json`](results/v0.7/judgments.json).
+
+| Model | Pass / trials |
+|---|---|
+| Gemini Decision 1 | 3 / 4 |
+| Jev 1.13 | 2 / 5 |
+| Jev 1.14 | 2 / 5 |
+| Clef Omni | 2 / 5 |
+
+One trial per task so far, so this is anecdote, not a ranking. The pattern: models pick the first plausible
+result (the top coffee search hit, a Reddit post titled "Battery Life Tips") without checking it fits the goal.
 
 ### Simulator track
 
@@ -104,7 +116,7 @@ grade: programmatic check of the phone's final state (+ trajectory for multi-app
 - **Graded on state, then audited by Claude Opus 5.5.** Checks are pure functions of saved snapshots, so a fixed
   check re-scores every past trial (`phonebench.regrade`). Every release also ships a review by Claude Opus 5.5 of
   every failure and at least a quarter of the passes. The reviewer reads the saved screens and action log, gives its own
-  verdict and writes a one-line reason. v0.7: 93 trials reviewed. The review found three grader bugs (two wrong
+  verdict and writes a one-line reason. v0.7: 135 trials reviewed. The review found five grader bugs (four wrong
   failures, one check that could have passed a trial that did nothing). After those fixes the grader agrees with the
   reviewer on every reviewed trial.
 - **Harness problems are never model failures.** A failed reset, a dropped USB connection or a rate limit excludes

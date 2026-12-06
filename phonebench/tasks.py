@@ -74,6 +74,17 @@ def reminder_created(trace, title):
     return typed and f'cell "{title}, Incomplete"' in trace[-1][1]
 
 
+def opened_from(trace, app, sender):
+    """The last tap in `app` opened a message from `sender`: its label names the sender, or it was tapped in a
+    result list filtered with from:<sender>. Gmail's open-message view doesn't expose the sender, so the final
+    screen alone can't show it."""
+    taps = [x for x in trace if x[0] == APPS[app] and x[2]]
+    if not taps:
+        return False
+    _, screen, label = taps[-1]
+    return sender in label.lower() or bool(re.search(r'(?i)textbox "Search" "[^"]*from:\s*' + sender, screen))
+
+
 def in_app(s, name):
     return app_of(s) == APPS[name]
 
@@ -190,12 +201,14 @@ def build(private=None):
             check=lambda s, tr, c: in_app(s, 'App Store') and has(s, 'duolingo') and rx(s, r"(age rating|ratings & reviews|version history|what.s new)")),
         'appstore_developer': T(cat='info', diff='hard', apps=[APPS['App Store']],
             goal='In the App Store, find out which company develops the Duolingo app. Do not install it.', params=['Duolingo'],
-            check=lambda s, tr, c: in_app(s, 'App Store') and has(s, 'duolingo, inc'),
+            # The app page names the developer in its "Duolingo, Developer" link; the seller line says "Duolingo, Inc.".
+            check=lambda s, tr, c: in_app(s, 'App Store') and (has(s, 'duolingo, inc') or rx(s, r'button "Duolingo, Developer"')),
             answer=dict(q='Who develops Duolingo?', options=['Duolingo, Inc.', 'Babbel GmbH', 'Google LLC', 'Rosetta Stone LLC'], correct='Duolingo, Inc.')),
         # ---------------------------------------------------------------- communication (text-only observation)
         'gmail_open_email': T(cat='navigate', diff='medium', apps=[APPS['Gmail']],
             goal='In Gmail, find and open an email from GitHub.', params=['GitHub', 'from:github'],
-            check=lambda s, tr, c: in_app(s, 'Gmail') and has(s, 'github') and rx(s, r'\breply\b') and rx(s, r'(forward|reply all|more options)')),
+            check=lambda s, tr, c: in_app(s, 'Gmail') and rx(s, r'\breply\b') and rx(s, r'(forward|reply all|more options)')
+                and (has(s, 'github') or opened_from(tr, 'Gmail', 'github'))),
         # ---------------------------------------------------------------- simulator-only (stock sample data)
         'sim_contact_company': T(devices=SIM, cat='reasoning', diff='hard', apps=[APPS['Contacts']],
             goal='In Contacts, find which contact works at Creative Consulting and open their contact card.', params=['Creative Consulting'],
