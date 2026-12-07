@@ -147,8 +147,12 @@ def run_trial(task, provider, repeat, out, time_limit=240, stuck_n=6, obs_mode='
         r['reached_goal_state_at_step'] = reached_at if reached_at is not None else (i if r['final_state_ok'] else None)
         if task.get('answer') and r.get('stop_reason') == 'model_finished':
             aq = task['answer']
+            # Seeded per trial so the order is reproducible but the correct option is not always listed first.
+            opts = list(aq['options'])
+            random.Random(f"{task['id']}|{provider}|{repeat}|{obs_mode}").shuffle(opts)
+            r['answer_options'] = opts
             ans = ask(provider, {'user_goal': task['goal'], 'screen_elements': env.screen_digest(s)},
-                      {'answer': {'type': 'choice', 'instructions': aq['q'], 'criteria': {o: o for o in aq['options']}}},
+                      {'answer': {'type': 'choice', 'instructions': aq['q'], 'criteria': {o: o for o in opts}}},
                       image if (obs_mode == 'tree+image' and d.app_of(s) not in NO_IMAGE_APPS) else None)
             r['answer'] = {k: ans[k] for k in ('ms', 'answers', 'usage')}
             r['answer_correct'] = ans['answers']['answer'].get('choice') == aq['correct']

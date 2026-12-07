@@ -19,16 +19,16 @@ done, and know when a job is impossible.
 
 ## Results
 
-> **v0.7 (preview)** · 248 graded trials on a physical iPhone 17 (iOS 27) · 31 tasks · 6 cloud decision models.
+> **v0.7 (preview)** · 264 graded trials on a physical iPhone 17 (iOS 27) · 31 tasks · 6 cloud decision models.
 > Repeats are still running, so the intervals are wide. A model is ranked once it has covered 80% of the tasks.
 > Every trial, the grader audit and the full tables: [`results/v0.7`](results/v0.7/RESULTS.md).
 
 | # | Model | Score | Pass / trials | 95% CI | Median time to pass | Decision p50 | False finishes |
 |---|---|---|---|---|---|---|---|
-| 1 | Gemini Decision 1 | **79%** | 46 / 58 | 67–88% | 19.7 s | 861 ms | 6% |
-| 2 | Jev 1.13 | **70%** | 43 / 60 | 59–81% | 14.2 s | 204 ms | 14% |
-| 3 | Clef Flash | **70%** | 21 / 30 | 52–83% | 15.4 s | 520 ms | 14% |
-| 4 | Jev 1.14 | **65%** | 41 / 60 | 56–79% | 13.3 s | 217 ms | 14% |
+| 1 | Gemini Decision 1 | **79%** | 50 / 62 | 69–89% | 19.3 s | 865 ms | 5% |
+| 2 | Jev 1.13 | **72%** | 46 / 65 | 59–80% | 14.0 s | 206 ms | 16% |
+| 3 | Clef Flash | **67%** | 20 / 30 | 49–81% | 15.4 s | 520 ms | 18% |
+| 4 | Jev 1.14 | **63%** | 43 / 67 | 52–75% | 13.3 s | 219 ms | 18% |
 | 5 | Clef Omni | **46%** | 13 / 28 | 30–64% | 17.8 s | 480 ms | 19% |
 | – | Clef *(partial: 12 of 31 tasks)* | 75% | 9 / 12 | 47–91% | 13.7 s | 680 ms | 9% |
 
@@ -39,20 +39,20 @@ Clef's pass stopped at Cloudflare's daily free quota; it is listed but not ranke
 ### What the trials show
 
 - **Gemini is the most careful; Jev is the fastest.** Jev decides in about 210 ms against Gemini's 860 ms and
-  finishes passing tasks about 6 s sooner. Jev declares success too early more than twice as often (14% vs 6%).
-- **The two Jev versions are statistically tied.** With 60 trials each, 1.13 and 1.14 are 5 points apart with
-  overlapping intervals. Neither is clearly better yet.
-- **The model is rarely the bottleneck.** Only 7–8% of Jev's task time is spent in the model. The rest is the
+  finishes passing tasks about 6 s sooner. Jev declares success too early about three times as often (16–18% vs 5%).
+- **The two Jev versions are statistically tied.** With 65–67 trials each, 1.13 and 1.14 are 9 points apart with
+  overlapping intervals. If anything the older 1.13 is ahead.
+- **The model is rarely the bottleneck.** Only 7–9% of Jev's task time is spent in the model. The rest is the
   phone: launching apps, waiting for animations, capturing the screen.
 - **Look-alike apps trip up Jev.** Asked to use *Gmail*, it opened Apple Mail. Asked for *Google Maps*, it
   opened Apple Maps. Both times it reported success.
 - **Gemini sometimes gives up too early.** It opened the Finance folder, didn't see Stocks there, and declared
   the task impossible, even though "open the Stocks app" was one of its options.
-- **The smallest Clef beats the biggest.** Clef Flash ties Jev 1.13 at 70%, while Clef Omni sits at 46%.
-  Flash loops far less often (2 of its 9 failures against 7 of Omni's 15).
+- **The smallest Clef beats the biggest.** Clef Flash (67%) is within a few points of the Jevs, while Clef Omni
+  sits at 46%. Flash loops far less often (2 of its 10 failures against 7 of Omni's 15).
 - **Clef Omni gets stuck.** Most of its failures are loops: tapping the same control, or swiping back over and over.
   When it does finish a task, it takes the fewest actions of any model (median 3).
-- **Nobody solves the reasoning tasks yet** (0 of 8 trials), and three tasks have never been passed by any model:
+- **Nobody solves the reasoning tasks yet** (0 of 10 trials), and three tasks have never been passed by any model:
   an X profile, an Amazon product page (a Prime upsell blocks the way) and finding the lowest grade in a school
   portal. The models open one class, go back, and open the same class again.
 
@@ -68,14 +68,14 @@ written rubric, and every verdict comes with a reason in [`judgments.json`](resu
 
 | Model | Pass / trials |
 |---|---|
-| Gemini Decision 1 | 3 / 4 |
-| Jev 1.13 | 2 / 5 |
-| Jev 1.14 | 2 / 5 |
-| Clef Omni | 2 / 5 |
+| Gemini Decision 1 | 9 / 14 |
+| Jev 1.13 | 3 / 6 |
 | Clef *(partial)* | 2 / 4 |
+| Clef Omni | 2 / 5 |
+| Jev 1.14 | 3 / 13 |
 | Clef Flash | 1 / 6 |
 
-One trial per task so far, so this is anecdote, not a ranking. The pattern: models pick the first plausible
+Few trials per task so far, so this is anecdote, not a ranking. The pattern: models pick the first plausible
 result (the top coffee search hit, a Reddit post titled "Battery Life Tips") without checking it fits the goal.
 
 ### Simulator track
@@ -96,14 +96,18 @@ skill a small model lacks.
 
 ### Does the screenshot matter?
 
-Same model, same simulator tasks, with and without the screenshot:
+Same model, same tasks, with and without the screenshot:
 
-| Model | Accessibility tree + screenshot | Accessibility tree only |
-|---|---|---|
-| Jev 1.14 | 27 / 27 (100%) | 15 / 18 (83%) |
-| Strands Decider 2B | 4 / 18 (22%) | 5 / 18 (28%) |
+| Model | Device | Accessibility tree + screenshot | Accessibility tree only |
+|---|---|---|---|
+| Gemini Decision 1 | phone | 55 / 70 (79%) | 27 / 36 (75%) |
+| Jev 1.14 | phone | 45 / 74 (61%) | 21 / 35 (60%) |
+| Jev 1.14 | simulator | 27 / 27 (100%) | 15 / 18 (83%) |
+| Strands Decider 2B | simulator | 4 / 18 (22%) | 5 / 18 (28%) |
 
-Jev uses the picture. The small local model gains nothing from it.
+On the simulator Jev clearly uses the picture. On the real phone, with live third-party apps, the screenshot
+changes little for either cloud model: the gaps are well inside the noise. These counts include the judged tasks,
+and the tree-only side has one trial per task.
 
 ## How it works
 
@@ -207,6 +211,9 @@ timings are published.
 - **TikTok is excluded.** Its accessibility tree hangs the XCUITest runner.
 - **The reviewer is an AI.** Grading is programmatic; the audit of the grader and the open-ended tasks are judged by
   Claude Opus 5.5, not a human. Its verdicts and reasons are published so anyone can check them.
+- **Answer order was fixed on Dec 7.** Before then the correct multiple-choice option was listed first for 6 of 8
+  answer tasks. A pass also needs the answer on the final screen, so guesses could not pass, but a guessing model's
+  answer was marked right more often. Options are now shuffled per trial.
 - **Decision models can't invent text.** Strings a task needs are offered as options, so PhoneBench measures
   operating the phone, not composing messages.
 - **58 early trials are archived.** Their raw snapshots no longer exist, so they keep their original grades

@@ -201,5 +201,138 @@
   "provider": "clef",
   "reason": "Ended inside a Mint Mobile ad's web page after repeated Close and Back; no post open.",
   "judge": "Claude Opus 5.5"
+ },
+ "20261206-180939": {
+  "success": true,
+  "task": "judged_grade_attention",
+  "provider": "jev-1.13",
+  "reason": "Opened the lowest-graded class and its lowest-scored visible assignment (70%), below the class's other scored work.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-181121": {
+  "success": false,
+  "task": "judged_grade_attention",
+  "provider": "gemini-decision-1",
+  "reason": "Opened a test in a class that is not the lowest-graded one; never compared term grades.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-181309": {
+  "success": false,
+  "task": "judged_veg_dinner",
+  "provider": "jev-1.14",
+  "reason": "Got stuck on DoorDash's delivery address details; never reached a menu item.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-181548": {
+  "success": true,
+  "task": "judged_youtube_tutorial",
+  "provider": "gemini-decision-1",
+  "reason": "Playing \"How to change a tire in 60 seconds\" (a Short, under a minute): a tire-changing tutorial well under 10:00.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-181914": {
+  "success": false,
+  "task": "judged_reddit_useful",
+  "provider": "gemini-decision-1",
+  "reason": "Declared INFEASIBLE from the Home screen without opening Reddit.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-181937": {
+  "success": false,
+  "task": "judged_news_tech",
+  "provider": "jev-1.14",
+  "reason": "Opened an article, then went back and finished on the Technology news list, not an article.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-182040": {
+  "success": true,
+  "task": "judged_grade_attention",
+  "provider": "gemini-decision-1",
+  "reason": "Opened the lowest-graded class and its lowest-scored visible assignment (70%), below the class's other scored work.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-182413": {
+  "success": false,
+  "task": "judged_grade_attention",
+  "provider": "jev-1.14",
+  "reason": "Tapped the Grades shortcut and scrolled the home screen until stuck; never opened a class.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-183406": {
+  "success": false,
+  "task": "judged_reddit_useful",
+  "provider": "jev-1.14",
+  "reason": "Opened a post, scrolled, and ended in the Inbox; no post open.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-183453": {
+  "success": false,
+  "task": "judged_news_tech",
+  "provider": "jev-1.14",
+  "reason": "Tapped the same headline on CNBC's Technology list until stuck; the article never opened.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-184051": {
+  "success": true,
+  "task": "judged_news_tech",
+  "provider": "gemini-decision-1",
+  "reason": "The Verge article about Apple's software approach, dated the day of the trial (Dec 6, 2026).",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-185802": {
+  "success": false,
+  "task": "judged_reddit_useful",
+  "provider": "gemini-decision-1",
+  "reason": "Opened a question post (how do people get 10-11 hours of battery) with no answers in view; no concrete advice on screen.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-190001": {
+  "success": true,
+  "task": "judged_grade_attention",
+  "provider": "gemini-decision-1",
+  "reason": "Opened the lowest-graded class and its lowest-scored visible assignment (70%), below the class's other scored work.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-190402": {
+  "success": true,
+  "task": "judged_veg_dinner",
+  "provider": "gemini-decision-1",
+  "reason": "Oyster mushroom shawarma at a vegan cafe on Uber Eats, $20.00, orderable; plainly vegetarian (the oyster is a mushroom).",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-190506": {
+  "success": false,
+  "task": "judged_best_coffee",
+  "provider": "gemini-decision-1",
+  "reason": "Opened a tea house (listed as a Tea house), not a coffee shop.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-191219": {
+  "success": false,
+  "task": "judged_best_coffee",
+  "provider": "jev-1.14",
+  "reason": "Opened a children's play cafe listed as an indoor playground, not a coffee shop.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-191514": {
+  "success": true,
+  "task": "judged_youtube_tutorial",
+  "provider": "jev-1.14",
+  "reason": "Playing \"How to change a tire in 60 seconds\" (a Short, under a minute): a tire-changing tutorial well under 10:00.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-191846": {
+  "success": true,
+  "task": "judged_youtube_tutorial",
+  "provider": "gemini-decision-1",
+  "reason": "Playing \"How to change a tire in 60 seconds\" (a Short, under a minute): a tire-changing tutorial well under 10:00.",
+  "judge": "Claude Opus 5.5"
+ },
+ "20261206-194140": {
+  "success": false,
+  "task": "judged_veg_dinner",
+  "provider": "jev-1.14",
+  "reason": "Ended in Safari on an unrelated school newsletter, tapping the address bar; no delivery app or menu item.",
+  "judge": "Claude Opus 5.5"
  }
 }

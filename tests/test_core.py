@@ -66,7 +66,9 @@ class Grading(unittest.TestCase):
     def test_wrong_app_fails(self):
         s = snap(tasks.APPS['Maps'], 'Starbucks coffee Directions Open Reviews')
         self.assertFalse(self.check('gmaps_place', s))
-        self.assertTrue(self.check('gmaps_place', snap(tasks.APPS['Google Maps'], 'Starbucks coffee Directions Open Reviews')))
+        self.assertTrue(self.check('gmaps_place', snap(tasks.APPS['Google Maps'], 'Starbucks coffee\nbutton "Directions"\nbutton "Overview" selected\nbutton "Reviews"')))
+        # The results list also says Directions and Open now, but it is not a place page.
+        self.assertFalse(self.check('gmaps_place', snap(tasks.APPS['Google Maps'], 'textbox "Query" "Coffee"\nbutton "Open now"\nbutton "Top rated"\nbutton "Starbucks, 4.5 stars, Coffee shop, Directions"')))
 
     def test_multi_app_needs_trajectory(self):
         s = snap(tasks.APPS['Notes'], 'Tokyo weather checked')

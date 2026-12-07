@@ -150,7 +150,8 @@ def build(private=None):
             check=lambda s, tr, c: in_app(s, 'Maps') and selected(s, 'Walk') and rx(s, r'\b\d+\s*(min|hr)\b') and any(re.search(r'(coffee|cafe|café|starbucks|espresso)', x[1], re.I) for x in tr if x[0] == APPS['Maps'])),
         'gmaps_place': T(cat='navigate', diff='medium', apps=[APPS['Google Maps']],
             goal='In Google Maps, find a coffee shop near me and open its place details.', params=['coffee'],
-            check=lambda s, tr, c: in_app(s, 'Google Maps') and rx(s, r'directions') and rx(s, r'(coffee|cafe|café|starbucks|espresso)') and rx(s, r'(overview|reviews|open|closed|hours)')),
+            # A place page has its own Overview tab; a results list also says "Directions" and "Open now", so those alone don't count.
+            check=lambda s, tr, c: in_app(s, 'Google Maps') and rx(s, r'directions') and rx(s, r'(coffee|cafe|café|starbucks|espresso)') and rx(s, r'button "Overview"')),
         'stocks_detail': T(cat='info', diff='easy', apps=[APPS['Stocks']],
             goal='In the Stocks app, open the detail page for Apple (AAPL).', params=['AAPL'],
             check=lambda s, tr, c: in_app(s, 'Stocks') and has(s, 'aapl', 'apple inc')),

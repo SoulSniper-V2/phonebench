@@ -1,37 +1,37 @@
 {
  "release": "v0.7",
- "n_trials": 453,
- "n_scored": 248,
+ "n_trials": 554,
+ "n_scored": 264,
  "n_tasks": 31,
  "models": [
   {
    "id": "gemini-decision-1",
    "label": "Gemini Decision 1",
-   "trials": 58,
-   "passes": 46,
-   "pass_rate": 0.7931034482758621,
+   "trials": 62,
+   "passes": 50,
+   "pass_rate": 0.8064516129032258,
    "ci95": [
-    0.6723053695067633,
-    0.8774863564511679
+    0.6914796824829172,
+    0.885663035798534
    ],
    "task_macro_pass_rate": 0.7903225806451613,
    "tasks_covered": 31,
    "ranked": true,
-   "median_task_s_pass": 19.665,
-   "median_task_s": 19.665,
+   "median_task_s_pass": 19.32,
+   "median_task_s": 19.32,
    "median_actions_pass": 4.5,
-   "decision_ms_p50": 861.05,
-   "decision_ms_p90": 1219.28,
-   "decision_ms_p99": 1630.901,
+   "decision_ms_p50": 864.8,
+   "decision_ms_p90": 1223.12,
+   "decision_ms_p99": 1715.354,
    "median_input_tokens": 14393.0,
    "median_output_tokens": 0.0,
    "time_split": {
-    "model": 0.242092,
-    "device": 0.724177
+    "model": 0.245869,
+    "device": 0.720797
    },
-   "false_finish_rate": 0.05660377358490566,
+   "false_finish_rate": 0.05263157894736842,
    "failure_modes": {
-    "pass": 46,
+    "pass": 50,
     "false_finish": 3,
     "reached_no_finish": 2,
     "stuck_loop": 2,
@@ -47,24 +47,24 @@
      5
     ],
     "info": [
-     15,
-     20
+     17,
+     22
     ],
     "multi-app": [
      4,
      4
     ],
     "navigate": [
-     18,
-     23
+     19,
+     24
     ],
     "reasoning": [
      0,
      2
     ],
     "write": [
-     2,
-     2
+     3,
+     3
     ]
    },
    "by_difficulty": {
@@ -73,12 +73,12 @@
      6
     ],
     "medium": [
-     18,
-     21
+     21,
+     24
     ],
     "hard": [
-     23,
-     31
+     24,
+     32
     ]
    }
   },
@@ -158,32 +158,32 @@
   {
    "id": "jev-1.13",
    "label": "Jev 1.13",
-   "trials": 60,
-   "passes": 43,
-   "pass_rate": 0.7166666666666667,
+   "trials": 65,
+   "passes": 46,
+   "pass_rate": 0.7076923076923077,
    "ci95": [
-    0.5923247495026482,
-    0.8149332139569141
+    0.5880373289917318,
+    0.8041673844373576
    ],
-   "task_macro_pass_rate": 0.7043010752688172,
+   "task_macro_pass_rate": 0.7204301075268817,
    "tasks_covered": 31,
    "ranked": true,
-   "median_task_s_pass": 14.17,
-   "median_task_s": 15.035,
-   "median_actions_pass": 4.0,
-   "decision_ms_p50": 204.45,
-   "decision_ms_p90": 363.18,
-   "decision_ms_p99": 730.97,
-   "median_input_tokens": 18710.5,
-   "median_output_tokens": 3056.0,
+   "median_task_s_pass": 14.01,
+   "median_task_s": 14.39,
+   "median_actions_pass": 3.5,
+   "decision_ms_p50": 205.5,
+   "decision_ms_p90": 361.38,
+   "decision_ms_p99": 720.784,
+   "median_input_tokens": 17291.0,
+   "median_output_tokens": 3009.0,
    "time_split": {
-    "model": 0.069397,
-    "device": 0.891544
+    "model": 0.071166,
+    "device": 0.890028
    },
-   "false_finish_rate": 0.14285714285714285,
+   "false_finish_rate": 0.16393442622950818,
    "failure_modes": {
-    "pass": 43,
-    "false_finish": 8,
+    "pass": 46,
+    "false_finish": 10,
     "stuck_loop": 9
    },
    "by_category": {
@@ -196,38 +196,38 @@
      4
     ],
     "info": [
-     16,
-     21
+     17,
+     24
     ],
     "multi-app": [
      4,
      4
     ],
     "navigate": [
-     15,
-     25
+     16,
+     26
     ],
     "reasoning": [
      0,
      2
     ],
     "write": [
-     2,
-     2
+     3,
+     3
     ]
    },
    "by_difficulty": {
     "easy": [
-     4,
-     5
+     5,
+     6
     ],
     "medium": [
-     17,
-     25
+     18,
+     28
     ],
     "hard": [
-     22,
-     30
+     23,
+     31
     ]
    }
   },
@@ -235,18 +235,18 @@
    "id": "clef-flash",
    "label": "Clef Flash",
    "trials": 30,
-   "passes": 21,
-   "pass_rate": 0.7,
+   "passes": 20,
+   "pass_rate": 0.6666666666666666,
    "ci95": [
-    0.5212387898833981,
-    0.8333543735604105
+    0.48779725813830266,
+    0.807697044731538
    ],
-   "task_macro_pass_rate": 0.7,
+   "task_macro_pass_rate": 0.6666666666666666,
    "tasks_covered": 30,
    "ranked": true,
-   "median_task_s_pass": 15.43,
+   "median_task_s_pass": 15.435,
    "median_task_s": 15.98,
-   "median_actions_pass": 3.0,
+   "median_actions_pass": 3.5,
    "decision_ms_p50": 519.6,
    "decision_ms_p90": 806.15,
    "decision_ms_p99": 1235.62,
@@ -256,10 +256,10 @@
     "model": 0.116903,
     "device": 0.861215
    },
-   "false_finish_rate": 0.14285714285714285,
+   "false_finish_rate": 0.17857142857142858,
    "failure_modes": {
-    "pass": 21,
-    "false_finish": 4,
+    "pass": 20,
+    "false_finish": 5,
     "reached_no_finish": 1,
     "stuck_loop": 2,
     "timeout": 1,
@@ -283,7 +283,7 @@
      1
     ],
     "navigate": [
-     9,
+     8,
      13
     ],
     "reasoning": [
@@ -301,7 +301,7 @@
      3
     ],
     "medium": [
-     10,
+     9,
      13
     ],
     "hard": [
@@ -313,32 +313,33 @@
   {
    "id": "jev-1.14",
    "label": "Jev 1.14",
-   "trials": 60,
-   "passes": 41,
-   "pass_rate": 0.6833333333333333,
+   "trials": 67,
+   "passes": 43,
+   "pass_rate": 0.6417910447761194,
    "ci95": [
-    0.5576599505698345,
-    0.7869429415882567
+    0.5221828769475225,
+    0.7460211161864552
    ],
-   "task_macro_pass_rate": 0.6451612903225806,
+   "task_macro_pass_rate": 0.6344086021505376,
    "tasks_covered": 31,
    "ranked": true,
    "median_task_s_pass": 13.32,
-   "median_task_s": 14.585,
+   "median_task_s": 15.03,
    "median_actions_pass": 4.0,
-   "decision_ms_p50": 217.1,
-   "decision_ms_p90": 416.4,
-   "decision_ms_p99": 852.22,
-   "median_input_tokens": 18119.5,
-   "median_output_tokens": 3233.5,
+   "decision_ms_p50": 219.1,
+   "decision_ms_p90": 405.88,
+   "decision_ms_p99": 783.17,
+   "median_input_tokens": 17673.0,
+   "median_output_tokens": 3247.0,
    "time_split": {
-    "model": 0.083795,
-    "device": 0.873881
+    "model": 0.085254,
+    "device": 0.872897
    },
-   "false_finish_rate": 0.14285714285714285,
+   "false_finish_rate": 0.1774193548387097,
    "failure_modes": {
-    "pass": 41,
-    "false_finish": 8,
+    "pass": 43,
+    "false_finish": 11,
+    "reached_no_finish": 2,
     "stuck_loop": 7,
     "false_infeasible": 4
    },
@@ -348,12 +349,12 @@
      2
     ],
     "infeasible": [
-     4,
-     4
+     5,
+     5
     ],
     "info": [
-     18,
-     22
+     19,
+     24
     ],
     "multi-app": [
      2,
@@ -361,11 +362,11 @@
     ],
     "navigate": [
      13,
-     25
+     27
     ],
     "reasoning": [
      0,
-     1
+     3
     ],
     "write": [
      2,
@@ -378,12 +379,12 @@
      6
     ],
     "medium": [
-     17,
-     25
+     18,
+     29
     ],
     "hard": [
-     20,
-     29
+     21,
+     32
     ]
    }
   },
@@ -852,6 +853,12 @@
      10.53,
      3,
      "false_finish"
+    ],
+    [
+     false,
+     11.94,
+     4,
+     "false_finish"
     ]
    ],
    "jev-1.13": [
@@ -907,6 +914,12 @@
      63.79,
      17,
      "false_finish"
+    ],
+    [
+     false,
+     15.77,
+     3,
+     "false_finish"
     ]
    ],
    "jev-1.13": [
@@ -939,10 +952,10 @@
    ],
    "clef-flash": [
     [
-     true,
+     false,
      8.85,
      2,
-     "pass"
+     "false_finish"
     ]
    ],
    "clef": [
@@ -973,6 +986,12 @@
     [
      true,
      1.44,
+     0,
+     "pass"
+    ],
+    [
+     true,
+     0.94,
      0,
      "pass"
     ]
@@ -1232,6 +1251,12 @@
      7.8,
      3,
      "pass"
+    ],
+    [
+     true,
+     9.5,
+     3,
+     "pass"
     ]
    ],
    "gemini-decision-1": [
@@ -1244,6 +1269,12 @@
     [
      true,
      13.94,
+     4,
+     "pass"
+    ],
+    [
+     true,
+     14.96,
      4,
      "pass"
     ]
@@ -1355,6 +1386,12 @@
      9.84,
      2,
      "false_finish"
+    ],
+    [
+     true,
+     5.47,
+     2,
+     "pass"
     ]
    ],
    "gemini-decision-1": [
@@ -1402,6 +1439,12 @@
      14.14,
      4,
      "pass"
+    ],
+    [
+     false,
+     6.65,
+     2,
+     "false_finish"
     ]
    ],
    "jev-1.13": [
@@ -1410,12 +1453,30 @@
      20.76,
      5,
      "false_finish"
+    ],
+    [
+     false,
+     6.68,
+     2,
+     "false_finish"
+    ],
+    [
+     false,
+     6.71,
+     2,
+     "false_finish"
     ]
    ],
    "gemini-decision-1": [
     [
      true,
      20.99,
+     5,
+     "pass"
+    ],
+    [
+     true,
+     19.05,
      5,
      "pass"
     ]
@@ -1445,6 +1506,18 @@
      24.24,
      10,
      "stuck_loop"
+    ],
+    [
+     false,
+     24.11,
+     10,
+     "reached_no_finish"
+    ],
+    [
+     false,
+     48.28,
+     21,
+     "reached_no_finish"
     ]
    ],
    "jev-1.13": [
@@ -1539,6 +1612,12 @@
     [
      true,
      18.75,
+     5,
+     "pass"
+    ],
+    [
+     true,
+     20.39,
      5,
      "pass"
     ]
@@ -1649,6 +1728,12 @@
      13.19,
      3,
      "pass"
+    ],
+    [
+     true,
+     55.66,
+     17,
+     "pass"
     ]
    ],
    "gemini-decision-1": [
@@ -1703,6 +1788,12 @@
      11.86,
      3,
      "pass"
+    ],
+    [
+     true,
+     30.23,
+     9,
+     "pass"
     ]
    ],
    "jev-1.13": [
@@ -1730,6 +1821,12 @@
      true,
      16.98,
      4,
+     "pass"
+    ],
+    [
+     true,
+     16.19,
+     3,
      "pass"
     ]
    ],
@@ -2530,7 +2627,7 @@
   "phonedriver timed out; inspect the phone before retrying": 2,
   "RESET_FAILED: root view of com.google.ios.youtube not verifi": 2,
   "answer question not asked (trial predates the question)": 2,
-  "error: device ios:<device> disconnected": 2,
+  "error: device ios:<device> disconnected": 3,
   "RESET_FAILED: root view of com.infinitecampus.student.campus": 16,
   "error: connection error: runner tree: Failed to get matching": 1,
   "RESET_FAILED: root view of com.apple.AppStore not verified": 2,
@@ -2538,9 +2635,9 @@
   "error: no device \"ios:<device>\"; connected: sim:<device> (iP": 4,
   "clef-omni: <urlopen error [Errno 60] Operation timed out>": 1,
   "opened into navigation left running by an earlier trial": 4,
-  "clef-omni: HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError": 2,
-  "clef-flash: HTTP 429: {\"errors\":[{\"message\":\"AiError: AiErro": 2,
-  "clef: HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you": 3,
+  "clef-omni: HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError": 3,
+  "clef-flash: HTTP 429: {\"errors\":[{\"message\":\"AiError: AiErro": 3,
+  "clef: HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you": 4,
   "phone locked during the trial": 1,
   "error: The device is locked. Unlock it by hand; phonedriver ": 7,
   "error: connection error: runner tree: Error getting element ": 1,
@@ -2602,19 +2699,19 @@
    }
   }
  ],
- "n_phone_attempts": 305,
+ "n_phone_attempts": 325,
  "judged": {
   "jev-1.14": [
-   2,
-   5
+   3,
+   13
   ],
   "jev-1.13": [
-   2,
-   5
+   3,
+   6
   ],
   "gemini-decision-1": [
-   3,
-   4
+   9,
+   14
   ],
   "clef-flash": [
    1,
@@ -2631,12 +2728,13 @@
  },
  "provenance": {
   "devices": {
-   "iPhone18,3 \u00b7 iOS 27.0": 131
+   "iPhone18,3 \u00b7 iOS 27.0": 228
   },
   "versions": {
    "suite 7c2156328bd2 \u00b7 harness a93e95f0c490 \u00b7 phonedriver 0.1.7": 17,
    "suite 6e837d5fb40e \u00b7 harness f0ea2138e6c6 \u00b7 phonedriver 0.1.7": 75,
-   "suite 4fb9bc987873 \u00b7 harness f0ea2138e6c6 \u00b7 phonedriver 0.1.7": 65
+   "suite 4fb9bc987873 \u00b7 harness f0ea2138e6c6 \u00b7 phonedriver 0.1.7": 65,
+   "suite 6a2fe961a2c9 \u00b7 harness f0ea2138e6c6 \u00b7 phonedriver 0.1.7": 101
   },
   "unstamped_trials": 296
  },
@@ -2646,28 +2744,32 @@
    16
   ],
   "clef-flash|tree+image": [
-   22,
+   21,
    36
   ],
   "clef-omni|tree+image": [
    15,
    33
   ],
+  "gemini-decision-1|tree": [
+   27,
+   36
+  ],
   "gemini-decision-1|tree+image": [
-   49,
-   62
+   55,
+   70
   ],
   "jev-1.13|tree+image": [
-   68,
-   92
+   72,
+   98
   ],
   "jev-1.14|tree": [
-   15,
-   18
+   36,
+   53
   ],
   "jev-1.14|tree+image": [
-   70,
-   92
+   72,
+   101
   ],
   "strands-2b|tree": [
    5,
@@ -2684,32 +2786,40 @@
    16
   ],
   "clef-flash|tree+image|phone": [
-   22,
+   21,
    36
   ],
   "clef-omni|tree+image|phone": [
    15,
    33
   ],
+  "gemini-decision-1|tree|phone": [
+   27,
+   36
+  ],
   "gemini-decision-1|tree+image|phone": [
-   49,
-   62
+   55,
+   70
   ],
   "jev-1.13|tree+image|phone": [
-   45,
-   65
+   49,
+   71
   ],
   "jev-1.13|tree+image|sim": [
    23,
    27
+  ],
+  "jev-1.14|tree|phone": [
+   21,
+   35
   ],
   "jev-1.14|tree|sim": [
    15,
    18
   ],
   "jev-1.14|tree+image|phone": [
-   43,
-   65
+   45,
+   74
   ],
   "jev-1.14|tree+image|sim": [
    27,

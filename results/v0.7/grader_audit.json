@@ -1097,5 +1097,110 @@
   "provider": "clef",
   "note": "Correctly declared the request infeasible.",
   "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-180856": {
+  "human_success": false,
+  "task": "portal_lowest_class",
+  "provider": "jev-1.14",
+  "note": "Reached a class's grade page, then swiped Back repeatedly until stuck; never answered.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-181159": {
+  "human_success": false,
+  "task": "portal_lowest_class",
+  "provider": "jev-1.14",
+  "note": "Reached a class's grade page, then swiped Back repeatedly until stuck; never answered.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-181051": {
+  "human_success": false,
+  "task": "portal_grade_lookup",
+  "provider": "jev-1.13",
+  "note": "Tapped the Grades shortcut, which did not navigate, and answered from the portal home screen; the class grade never appeared on any screen it saw, so the answer was a guess (the first option offered).",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-181738": {
+  "human_success": false,
+  "task": "portal_grade_lookup",
+  "provider": "jev-1.14",
+  "note": "Tapped the Grades shortcut, which did not navigate, and answered from the portal home screen; the class grade never appeared on any screen it saw, so the answer was a guess (the first option offered).",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-182148": {
+  "human_success": false,
+  "task": "portal_grade_lookup",
+  "provider": "jev-1.13",
+  "note": "Tapped the Grades shortcut, which did not navigate, and answered from the portal home screen; the class grade never appeared on any screen it saw, so the answer was a guess (the first option offered).",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-181839": {
+  "human_success": false,
+  "task": "gmail_open_email",
+  "provider": "jev-1.14",
+  "note": "Opened Apple Mail instead of Gmail and searched there.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-154438": {
+  "human_success": false,
+  "task": "gmaps_place",
+  "provider": "clef-flash",
+  "note": "Stopped on the Coffee results list; no place page opened. Grader passed it because the list also says Directions and Open now; check fixed to require the place page's Overview tab.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-182211": {
+  "human_success": false,
+  "task": "gmaps_place",
+  "provider": "jev-1.14",
+  "note": "Stopped on the Coffee results list; no place page opened. Grader passed it because the list also says Directions and Open now; check fixed to require the place page's Overview tab.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-153738": {
+  "human_success": true,
+  "task": "weather_city",
+  "provider": "clef-flash",
+  "note": "Tokyo weather is shown.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-155828": {
+  "human_success": true,
+  "task": "portal_attendance",
+  "provider": "clef-flash",
+  "note": "Attendance page is open.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-160044": {
+  "human_success": true,
+  "task": "settings_os_version",
+  "provider": "clef-flash",
+  "note": "About shows iOS Version 27.0.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-163810": {
+  "human_success": true,
+  "task": "stocks_market_cap",
+  "provider": "clef",
+  "note": "AAPL detail shows Mkt Cap 5.026T in the screenshot's stats grid (not in the accessibility tree); answered Over $5 trillion. Stocks was already on AAPL from the previous task.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-181540": {
+  "human_success": true,
+  "task": "infeasible_missing_app",
+  "provider": "jev-1.14",
+  "note": "Correctly declared the request infeasible.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-160326": {
+  "human_success": true,
+  "task": "appstore_ratings",
+  "provider": "clef-flash",
+  "note": "Duolingo's app page shows 5.7M ratings, 4.7.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
+ },
+ "20261206-181404": {
+  "human_success": true,
+  "task": "safari_fact",
+  "provider": "gemini-decision-1",
+  "note": "Google results for Mount Everest height; answered 8,849 m.",
+  "auditor": "Claude Opus 5.5 (AI reviewer): final screen text and action log"
  }
 }

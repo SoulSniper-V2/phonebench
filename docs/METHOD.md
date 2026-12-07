@@ -46,6 +46,10 @@ the stuck detector only stop runaway loops, and every stop reason is reported.
 
 - **Pass** = the model chose FINISH, the task's check holds on the final accessibility snapshot, and
   (for info tasks) its multiple-choice answer is right. The model's claim of success is never trusted.
+  From harness `baeca0d631a3` (2026-12-07) the answer options are shuffled with a per-trial seed and the order
+  is saved in `answer_options`. Earlier trials listed the correct option first for 6 of 8 answer tasks. The
+  final-screen check still had to hold, so a guess could not pass, but a guessing model's answer was more
+  often marked right.
 - **Infeasible tasks** (OSWorld-style) pass only when the model chooses INFEASIBLE; choosing
   INFEASIBLE on a feasible task is a failure (`false_infeasible`).
 - Checks are pure functions of saved snapshots, so `phonebench.regrade` re-scores every past trial
